@@ -26,7 +26,7 @@ It was noon. He was on his lawn, with a pipe, thinking about the price of flower
         moonlove(afraid): It's so *light.* I want the dark. I want the dark!
         [walk moonlove -108,40 run &]
         [wait 0.8]
-        me(afraid): Moonlove! *MOONLOVE!*`),e.v.chase()},reach:{chaseEnd:o}},{id:`a2_academy`,act:2,who:`ambrose`,at:`${r}:academy`,hour:13.4,c:`VII`,goal:e=>e.has(`prunella_asked`)?`Leave the Academy`:`Get the truth out of Miss Crabapple`,mark:e=>e.has(`prunella_asked`)?null:`${i}:primrose`,cast:{primrose:{at:`${i}:primrose`,emo:`uneasy`},prunella:e=>e.has(`primrose_asked`)?{at:`${i}:prunella`,emo:`inspired`}:null,bess:{at:`${i}:kitchen`},duke:null},need:[`window_seen`],journal:`He'd sent three grooms after her on his best horses, and he turned round and went the other way, to the place she had run from. He says he was perfectly calm. People were getting off the pavement.`,talk:{primrose:async e=>{if(e.has(`primrose_asked`))return e.play(`primrose(uneasy): I'm *sure* I couldn't say, Master Ambrose. The dear girls. So high-spirited.`);await e.play(`
+        me(afraid): Moonlove! *MOONLOVE!*`),e.v.chase()},reach:{chaseEnd:o}},{id:`a2_academy`,act:2,who:`ambrose`,at:`${r}:academy`,hour:13.4,c:`VII`,goal:e=>e.has(`prunella_asked`)?`Leave the Academy`:`Get the truth out of Miss Crabapple`,mark:e=>e.has(`prunella_asked`)?`${i}:window`:`${i}:primrose`,cast:{primrose:{at:`${i}:primrose`,emo:`uneasy`},prunella:e=>e.has(`primrose_asked`)?{at:`${i}:prunella`,emo:`inspired`}:null,bess:{at:`${i}:kitchen`},duke:null},need:[`window_seen`],journal:`He'd sent three grooms after her on his best horses, and he turned round and went the other way, to the place she had run from. He says he was perfectly calm. People were getting off the pavement.`,talk:{primrose:async e=>{if(e.has(`primrose_asked`))return e.play(`primrose(uneasy): I'm *sure* I couldn't say, Master Ambrose. The dear girls. So high-spirited.`);await e.play(`
           primrose(happy): Master *Ambrose!* What a— what an honour, I'm sure, and me in my second-best turban!
           > She has been crying. She's powdered over it, twice.
           me(cross): My daughter has just run through the streets of Lud, barefoot, raving. What have you done to her?
@@ -129,7 +129,7 @@ me(cross): Say it, then!`),t===`leer`&&await e.play(`ambrose: Leer told *me* he 
           marigold(afraid): Nat. *Where is Prunella?*
           [fade out]
           [set breached]
-          [wait 0.8]`)}}},{id:`a2_empty`,act:2,at:`${r}:academy`,hour:9,c:`IX`,set:[`pariah`],goal:e=>e.s.clues.danced_shoes&&e.s.clues.stained_sacks?`Go home. Ask people what they saw`:`Search the Academy`,mark:e=>e.s.clues.danced_shoes&&e.s.clues.stained_sacks?null:`${i}:loft`,journal:`Mumchance went to the Academy with a warrant, and there was nobody to serve it on.
+          [wait 0.8]`)}}},{id:`a2_empty`,act:2,at:`${r}:academy`,hour:9,c:`IX`,set:[`pariah`],goal:e=>e.s.clues.danced_shoes&&e.s.clues.stained_sacks?`Ask Mother Tibbs what she saw`:`Search the Academy`,mark:e=>e.s.clues.danced_shoes&&e.s.clues.stained_sacks?`${i}:tibbs`:`${i}:loft`,journal:`Mumchance went to the Academy with a warrant, and there was nobody to serve it on.
 
 They were seen going along the West Road, all of them, singing. A goatherd said they went up into the hills like smoke. Prunella too.
 
