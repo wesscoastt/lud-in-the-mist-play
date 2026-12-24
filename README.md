@@ -16,9 +16,12 @@ There's no combat. You walk, you talk, you look at things, and you work out what
 | Shift | hurry |
 | E | talk, use, go on |
 | Tab | the book: journal, casebook, papers, satchel, map, settings |
-| H | call the horse, once you have one |
+| H | whistle for your horse, get up, get down, once you have one |
+| G, T | with a friend: go to them, say something |
 | F5, F9 | save, load |
 
-Keys can be changed in Settings. **A gamepad plays the whole game**, with Xbox, PlayStation or Nintendo lettering to match. Browsers stay silent until you press a key or click once, so if there's no sound, click anywhere. Best in desktop Chrome or Edge. If it runs slowly, open Settings and choose **Plain**. Saves stay in your own browser.
+**Two can play.** Choose *Play with a friend*, send them the code or the link, and let them in. You share one story, and it's saved on the host's computer. Your two browsers connect directly, so each can see the other's internet address. The free PeerJS service introduces them, and only when you choose to play with a friend.
+
+Keys can be changed in Settings. **A gamepad plays the whole game**, with Xbox, PlayStation or Nintendo lettering to match. Browsers stay silent until you press a key or click once, so if there's no sound, click anywhere. Best in desktop Chrome or Edge. If it runs slowly, open Settings and choose **Low**. Saves stay in your own browser.
 
 This repository holds only the built game. Lettering: IM Fell English, by Igino Marini, under the SIL Open Font License.
