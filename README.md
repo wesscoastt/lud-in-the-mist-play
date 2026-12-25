@@ -2,6 +2,8 @@
 
 **Play in your browser:** https://wesscoastt.github.io/lud-in-the-mist-play/
 
+**Watch the trailer:** https://wesscoastt.github.io/lud-in-the-mist-play/trailer.html (two minutes, filmed in the game)
+
 ![The game](cover.jpg)
 
 A third-person story RPG adapted from Hope Mirrlees's 1926 novel *Lud-in-the-Mist*. The book's story is the campaign, from the note in the attic to the last talk by the fire, with seventeen side quests beside it.
