@@ -124,6 +124,7 @@ me(cross): Say it, then!`),t===`leer`&&await e.play(`ambrose: Leer told *me* he 
           [wait 1.2]
           > You've been friends for forty-four years. It has taken about four minutes.
           ambrose(stiff): Madam. Vigil. Good night.
+          [walk ambrose -3.3,2.6 -1.9,2.6]
           [gone ambrose]
           [sfx door]
           marigold(afraid): Nat. *Where is Prunella?*
@@ -153,11 +154,13 @@ rackabite: We're out of it to *some.*
           apprentice(stiff): It goes, sir. For the present.
           me: Is there something wrong with it?
           apprentice(stiff): I'm sure it's not for me to say what a gentleman keeps in his clock.`),e.rank(`notice`)>=2&&(e.insight(`notice`,`wig`),e.set(`saw_wig`),await e.play(`~ The wig's a shade too low on one side. And under it, just there, by the ear… no. He has turned away.`))},puppeteer:e=>e.play(`puppeteer(sly): Nothing personal, your Worship. It's what they're paying for.`),marigold:e=>e.play(`marigold(sad): Don't. If you talk about it, I shall be sick. I have been sick twice.`)},use:{puppets:async e=>{await e.play(`
+        [place nathaniel -16.4,64.2,2.6]
         [show puppets]
         [cam -14.1 1.74 63.3 -13.55 1.54 59]
         > A crowd in front of a striped booth. The villain has a red wig, a pillow up his doublet, and a cock's tail. His name is *Nat Cock o' the Roost.*
         puppeteer(happy): “What's in the basket, Master Nat?” “Oh! Only papples and ares! Only papples and ares, from over the hill!” *(And he gives one to a little doll in a school pinafore. And she spins round, and round, and falls down flat.)*
-        > The laughing stops, from the back forward, as they see who's standing there.`);let t=await e.ask({clap:`Applaud`,leave:`Walk away`,speak:`“That one was my daughter.”`});t===`clap`&&(e.insight(`countenance`,`clapped`),await e.play(`> You clap. It's very loud, one man clapping. The puppet-man, who knows his trade, takes a bow, and doesn't look at you.`),e.set(`puppet_clap`)),t===`speak`&&(e.set(`puppet_spoke`),await e.play(`> Nobody says anything. A woman picks up her basket. In half a minute there is only you, and the booth, and a man with his hand inside a doll.
+        > The laughing stops, from the back forward, as they see who's standing there.`);let t=await e.ask({clap:`Applaud`,leave:`Walk away`,speak:`“That one was my daughter.”`});t===`clap`&&(e.insight(`countenance`,`clapped`),await e.play(`> You clap. It's very loud, one man clapping. The puppet-man, who knows his trade, takes a bow, and doesn't look at you.`),e.set(`puppet_clap`)),t===`speak`&&(e.set(`puppet_spoke`),await e.play(`[cue puppets go]
+> Nobody says anything. A woman picks up her basket. In half a minute there is only you, and the booth, and a man with his hand inside a doll.
 puppeteer(shy): …I've a wife and four, sir.`)),t===`leave`&&await e.play(`> Behind you, somebody crows.`),await e.play(`[hide puppets]`),e.unease(.1)}},enter:{lud:async()=>{}},reach:{grammary:async e=>{e.has(`saw_ajar`)||(e.set(`saw_ajar`),await e.play(`~ Here. It's quiet here. Nobody up here has a word to say against me.
         > The wind's from the west. Below you is the whole town, and the two rivers coming down side by side, taking their time about it.
         ~ They say it's where they go. The dead. Over the hills, to hoe somebody else's flowers. I can't believe it of old Spike the baker.
@@ -224,10 +227,12 @@ marigold(sad): Yes. I know.
           [fade out]
           [set made_up]
           [wait 0.6]`)}}}];async function o(e){if(!e.has(`chase_done`)||e.has(`coffin_seen`))return;await e.play(`
+    [fade out]
     [gone moonlove]
     [sfx bell]
     [cam -141 2.1 62.4 -151 1.2 59]
     [show funeral]
+    [fade in]
     > And there you lose her. A funeral is coming in at the West Gate. A farmer from up-country, by the look of it, bound for the Fields of Grammary. You can't barge through a funeral. You take off your hat, and stand, and your heart is trying to get out through your ears.
     [wait 1]
     > It goes by very slowly. The mourners have their hoods up. One of them has gold in his ears.
@@ -235,7 +240,9 @@ marigold(sad): Yes. I know.
     > It is dripping. Between the boards, at the corner. Red, and rather thick.
     [wait 1]
     ~ Do they do that? Can they *do* that?`),e.clue(`bleeding_coffin`),e.unease(.1);let t=await e.ask({stop:`Stop them`,respect:`Let them pass`,dip:`[Notice 1] Look at the stain`});t===`stop`&&await e.play(`> You put out a hand. The one with the ear-rings looks at you, quite politely, until you take it back.`),t===`dip`&&(e.insight(`notice`,`stain_smell`),await e.play(`> You stoop, as if for your hat. It smells of… summer. You'd never thought they would smell of summer.`)),t===`respect`&&await e.play(`> They bow to you. They've beautiful manners, for farmers.`),await e.play(`
+    [fade out]
     [hide funeral]
+    [fade in]
     > When the road is clear a man in a gig calls down that he passed her, beyond the turnpike. *Going like the wind, your honour. Due west. I spoke to her. She never turned her head.*
     me(cross): Saddle the bays. All three. Get after her! And you may tell Miss Primrose Crabapple that I am coming to *call.*
     [fade out]
