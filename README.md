@@ -2,7 +2,7 @@
 
 **Play in your browser:** https://wesscoastt.github.io/lud-in-the-mist-play/
 
-**Watch the trailer:** https://wesscoastt.github.io/lud-in-the-mist-play/trailer.html (two minutes, filmed in the game)
+**Watch the trailer:** https://wesscoastt.github.io/lud-in-the-mist-play/trailer2.html (two minutes and twenty seconds, filmed in the game). [The first trailer](https://wesscoastt.github.io/lud-in-the-mist-play/trailer.html) is still up.
 
 ![The game](cover.jpg)
 
