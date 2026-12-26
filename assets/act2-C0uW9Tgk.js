@@ -2,7 +2,9 @@ var e=`house`,t=`house_up`,n=`lud`,r=`environs`,i=`academy`,a=[{id:`a2_autumn`,a
 
 Prunella has gone back to Miss Crabapple's for the autumn term. There's a new dancing-master. She says he is “heavenly”, and Marigold says that's what she was afraid of.
 
-There are leaves coming down the river that don't come off any tree of ours.`,cast:{marigold:{at:`${e}:parlour`},hempie:{at:`${t}:hempie`,act:`tend`},pimple:{at:`${e}:hall`},stableboy:{at:`${n}:stableboy`}},need:[`use_dapple`],use:{dapple:e=>e.play(`> The Dapple comes down out of the mist, and it's carrying leaves: scarlet, and a yellow you could read by. There isn't a tree that colour between here and the hills.
+There are leaves coming down the river that don't come off any tree of ours.`,cast:{marigold:{at:`${e}:parlour`},hempie:{at:`${t}:hempie`,act:`tend`},pimple:{at:`${e}:hall`},stableboy:{at:`${n}:stableboy`}},need:[`use_dapple`],use:{dapple:e=>e.play(`[cam -83 g1.9 168.4 -78.5 -3 176.6]
+        [do me down]
+        > The Dapple comes down out of the mist, and it's carrying leaves: scarlet, and a yellow you could read by. There isn't a tree that colour between here and the hills.
         ~ It rises on the other side. Everybody knows that. It comes in under our wall every day of the year, and nobody's ever asked it for its papers.
         [insight notice dapple_leaves]
         [clue law_disgrace]
@@ -36,8 +38,10 @@ It was noon. He was on his lawn, with a pipe, thinking about the price of flower
           primrose: Nobody! Nobody.`),await e.talk({dance:{t:`She spoke of a fiddle`,d:`primrose: That will be Professor Wisp! The new dancing-master. An *artist.* He says our girls have the lightest feet in Dorimare. He hardly has to call the figure, they simply… can't stop.`},bully:{t:`[Countenance 3] “Look at me, ma’am. I am a judge.”`,d:async e=>{e.insight(`countenance`,`primrose_break`),await e.play(`[do primrose down]
 > Her enormous smile stays where it is. Behind it, somebody quite small looks out.
 primrose(afraid): I only ever wanted them to have *something lovely.* Before you married them to somebody.`)}}},{girl:{t:`Send me one of the other girls`}}),e.set(`primrose_asked`),await e.play(`primrose: Prunella! *Pru*-nella, my love! The dear Mayor's little girl, she's Moonlove's very shadow, she'll tell you there's nothing in it at all.
-[place prunella 1.4,1.2,-1.57]
-[emo prunella dreamy]`)},bess:e=>e.play(`[do bess laugh]
+[place prunella 5.4,1.5,-1.57]
+[emo prunella dreamy]
+[walk prunella 3.2,1.5 1.4,1.2]
+[turn prunella me]`)},bess:e=>e.play(`[do bess laugh]
 > A handsome painted woman, chopping onions. She can't hear you and she can't answer, and she's laughing at you.`),prunella:async e=>{await e.play(`
           [do prunella away]
           > She was as pretty as a peach at Easter. She's thinner now, and rather plain. She looks at you the way one looks at a clock.
@@ -75,18 +79,24 @@ me(tender): Yes, my dear.
 jessamine: She'll be back by supper, won't she?
 me: …Yes, my dear.`),leer:async e=>{await e.play(`
           [sit honeysuckle:seat]
+          [hold leer glass]
+          [hold me glass]
           leer: My poor friend. Not a word till you've drunk something.
+          [do me drink]
           me: She was seen going west. Running like a hare. She'll be over the hills by dark.
           leer(tender): Tell me all of it.
           > And you do. He's an excellent listener. It is only afterwards you wonder what he was listening for. You even tell him about the window.
           leer(sly): Optical delusions. Legal fictions. And so the world wags on!
           me: I found this.`),await e.play(`
           [emo leer afraid]
+          [lay me -1.36,.76,-1.36]
+          [wait 0.6]
           [hold me slipper]
           [do me offer]
+          [wait 0.7]
+          [lay me -.86,.76,-1.12,.6]
           > You put the slipper on the table between you.
-          [wait 1.4]
-          [hold me -]
+          [wait 0.8]
           [do leer horror]
           > The colour goes out of him from the top, like wine out of a glass. For a moment he's a little old man looking at something he had forgotten.
           me: It's for you, I'm told. Is that fairy fruit?
@@ -98,30 +108,42 @@ me: …Yes, my dear.`),leer:async e=>{await e.play(`
           leer: Mumchance warned him, too. I shouldn't have spoken. Nat has his reasons. He's never been quite… Has he ever told *you* whether he's tasted it? As a lad?
           ~ I remember a night in an attic. He plucked a string, and he had a look on his face. She had it today.`),e.clue(`leer_ate_fruit`),await e.play(`> You are thinking of something else altogether. Of that wretched funeral at the gate.`),await e.ask({ask:`“Leer. Do the dead bleed?”`}),await e.play(`
           [emo leer afraid]
+          [cam -.7 1.5 .75 .12 .86 -1.9]
+          [wait 0.3]
           [shake 0.3]
-          [sfx glass]
+          [drop leer]
           [pose leer stand]
+          [walk leer -.12,-1.64 &]
+          [wait 0.4]
           [do leer start]
+          [wait 0.9]
           > He is on his feet. His glass is on the floor.
           leer(afraid): What do you mean? *What do you mean by that?* Who has been—
           me: At the West Gate. A coffin. It was dripping. It quite turned me up.
           [wait 1]
           [emo leer happy]
           leer(happy): A *coffin!* Oh! Oh, my dear sir!
-          [do leer roar]
+          [walk leer -.62,-2.74]
+          [turn leer -.62,-3.6]
+          [do leer mantel]
           > He laughs until he has to hold the mantelpiece. You have seldom seen a man so tickled.
-          leer: What a very grisly question! No. No, take it from me, as a physician. They don't. They can't be got to do anything. Good night!`),e.clue(`dead_bleed`),await e.play(`~ I must see Nat. *Now.*
+          leer: What a very grisly question! No. No, take it from me, as a physician. They don't. They can't be got to do anything. Good night!
+          [leave leer 1.5,-.4 3.1,1 5.2,1.4 5.5,3.2 &]
+          [wait 1.4]`),e.clue(`dead_bleed`),await e.play(`~ I must see Nat. *Now.*
 [fade out]
 [set leer_bled]
 [wait 0.5]`)}}},{id:`a2_breach`,act:2,who:`nathaniel`,at:`${e}:parlour`,hour:20.4,c:`VIII`,goal:`Help Polydore with the moth`,mark:`${e}:hearth`,journal:`I heard of it from Ambrose himself. I would rather have heard it from anybody else in the world.
 
 We were hunting a moth.`,cast:{polydore:{at:`${e}:hearth`,act:`reach`},marigold:{at:`${e}:parlourSeat`},dreamsweet:{at:`${e}:parlourWin`}},need:[`breached`],talk:{marigold:e=>e.play(`marigold(happy): Tally-ho, Nat. He's gone to earth behind the clock.`),dreamsweet:e=>e.play(`dreamsweet: He's *quite* serious about it. It's rather sweet. It's the only thing he is.`),polydore:async e=>{await e.play(`
           polydore(happy): Soho! He breaks covert! A moth of ten, by his antlers!
+          [cue moth]
+          [cam -7.0 1.6 3.0 -9.6 1.9 5.6]
           me(happy): View halloo! He's making for the curtains!
           [sfx door]
-          [place ambrose -4.2,2.6,-1.57]
+          [place ambrose -1.7,3.6,-1.57]
+          [cam -8.6 1.7 4.6 -4.0 1.4 3.0]
+          [walk ambrose -3.6,3.6 -4.3,2.9]
           [turn me ambrose]
-          [cam -8.6 1.7 4.6 -4.4 1.4 2.6]
           marigold(happy): Ambrose! Just in time. Do the Honeysuckles—
           ambrose(cross): The curse of our country has fallen upon you and me, Nat Chanticleer. *And you are hunting moths.*
           > *Curse.* You had a kitchen-maid called Kirstie, once. It sounded too like it. You sent her away.`),e.unease(.15),await e.play(`
@@ -142,8 +164,7 @@ me(cross): Say it, then!`),t===`leer`&&await e.play(`ambrose: Leer told *me* he 
           [do ambrose hips]
           > You've been friends for forty-four years. It has taken about four minutes.
           ambrose(stiff): Madam. Vigil. Good night.
-          [walk ambrose -3.3,2.6 -1.9,2.6]
-          [gone ambrose]
+          [leave ambrose -3.5,3.6 -1.5,3.6 -.4,1]
           [sfx door]
           marigold(afraid): Nat. *Where is Prunella?*
           [fade out]
@@ -167,9 +188,12 @@ I could not stay in the house. I've come to look at an empty school.`,cast:{mumc
           tibbs(dreamy): Dancing day and night, day and night. Look at her poor sole. It's stony dancing, on dreams.`);let t=await e.ask({who:`Who played for them?`,white:`“Did they eat something?”`,sit:`Sit down on the floor beside her`});t===`who`&&await e.play(`tibbs(happy): Old Portunus! He's fiddler to the Emperor of the Moon. He's been dead for *years.*`),t===`white`&&await e.play(`tibbs(happy): White fruit off the Milky Way. You have to shake the branch.`),t===`sit`&&(e.trust(`tibbs`),await e.play(`[pose me kneel]
 [do tibbs lay me]
 > She leans her head on your shoulder. She smells of soap.
-tibbs(tender): Yours went last. She came back for her comb.`)),e.set(`tibbs_heard`)}},use:{shoes:async e=>{await e.play(`> Under every bed, a pair of shoes. Good ones, from Hobson's. Danced through to the welt.
-> The smallest pair have *P.C.* inked on the lining, in her round hand, so that they shouldn't get lost.`),e.clue(`danced_shoes`)},loft_sacks:async e=>{await e.play(`> Empty, and damp. There are stains on them that make your eyes slide off.
-~ It lay up here among the apples. In *sacks.* How do you get twelve sacks past two gates and a Captain of Yeomanry?`),e.clue(`stained_sacks`)},loft_wall:e=>e.play(`> Old lovers' initials, cut deep. And one set quite new: **P. C. & E. L.**
+tibbs(tender): Yours went last. She came back for her comb.`)),e.set(`tibbs_heard`)}},use:{shoes:async e=>{await e.play(`[cam 4.3 .95 -6.4 6.3 .12 -8.3]
+> Under every bed, a pair of shoes. Good ones, from Hobson's. Danced through to the welt.
+> The smallest pair have *P.C.* inked on the lining, in her round hand, so that they shouldn't get lost.`),e.clue(`danced_shoes`)},loft_sacks:async e=>{await e.play(`[cam -3.2 1.35 -7.1 -4.3 .05 -8.9]
+> Empty, and damp. There are stains on them that make your eyes slide off.
+~ It lay up here among the apples. In *sacks.* How do you get twelve sacks past two gates and a Captain of Yeomanry?`),e.clue(`stained_sacks`)},loft_wall:e=>e.play(`[cam 4 1.4 -8.75 4 1.18 -9.9]
+> Old lovers' initials, cut deep. And one set quite new: **P. C. & E. L.**
 ~ Primrose Crabapple. And who?`),slipper:e=>e.play(`> Wools and needles. She'd been making something small.`),garden_window:e=>e.play(`> An ordinary garden. The squills are out, in October.`)},enter:{}},{id:`a2_pariah`,act:2,at:`${n}:westgate`,hour:11.5,c:`IX`,goal:e=>e.has(`use_puppets`)?`You want to be alone. Go up to the Fields of Grammary`:`Walk home through the town`,mark:e=>e.has(`use_puppets`)?`${n}:grammary`:`${n}:puppets`,journal:`Half the Senate had daughters at that school. They're not angry. They only stop talking when I come in.
 
 Prim sent his *apprentice* to wind my clocks. Not one of my family has been wound by an apprentice since the Republic began.`,cast:{puppeteer:{at:`${n}:puppeteer`,act:`laugh`},rackabite:{at:`${n}:rackabite`},flack:{at:`${n}:flack`},rosie:{at:`${n}:prim`},tibbs:null,marigold:{at:`${e}:parlour`,emo:`sad`},apprentice:{at:`${e}:clock`,act:`tend`},hempie:{at:`${t}:hempie`}},need:[`chapel_ajar`],talk:{rackabite:e=>e.play(`rackabite(stiff): We're out of mutton.
@@ -190,25 +214,41 @@ rackabite: We're out of it to *some.*
 > You clap. It's very loud, one man clapping. The puppet-man, who knows his trade, takes a bow, and doesn't look at you.`),e.set(`puppet_clap`)),t===`speak`&&(e.set(`puppet_spoke`),await e.play(`[cue puppets go]
 [do puppeteer slump]
 > Nobody says anything. A woman picks up her basket. In half a minute there is only you, and the booth, and a man with his hand inside a doll.
-puppeteer(shy): …I've a wife and four, sir.`)),t===`leave`&&await e.play(`> Behind you, somebody crows.`),await e.play(`[hide puppets]`),e.unease(.1)}},enter:{lud:async()=>{}},reach:{grammary:async e=>{e.has(`saw_ajar`)||(e.set(`saw_ajar`),await e.play(`~ Here. It's quiet here. Nobody up here has a word to say against me.
+puppeteer(shy): …I've a wife and four, sir.`)),t===`leave`&&await e.play(`[cam -24.5 1.8 67.6 -15.5 1.45 61.6]
+[walk me -20.4,66.4]
+[sfx cock]
+[crowd laugh 3]
+> Behind you, somebody crows.`),await e.play(`[hide puppets]`),e.unease(.1)}},enter:{lud:async()=>{}},reach:{grammary:async e=>{e.has(`saw_ajar`)||(e.set(`saw_ajar`),await e.play(`~ Here. It's quiet here. Nobody up here has a word to say against me.
         > The wind's from the west. Below you is the whole town, and the two rivers coming down side by side, taking their time about it.
         ~ They say it's where they go. The dead. Over the hills, to hoe somebody else's flowers. I can't believe it of old Spike the baker.
         > Something is knocking. Very lightly, wood on stone.
-        [cam -88 g2 -96 -96 g2.6 -107]
+        [cam -89.5 g1.8 -98.5 -95.4 g1.7 -104.2]
         [wait 1.5]
-        ~ The door of our chapel. It's *open.*`),e.clue(`chapel_ajar`),e.set(`grammary_open`),await e.play(`me: Hempie must have been up with the flowers.
+        ~ The door of our chapel. It's *open.*`),e.clue(`chapel_ajar`),e.set(`grammary_open`),await e.play(`[place me -92.9,-100.6,3.6]
+[cam -90.6 g1.8 -101 -95.5 g1.5 -105.4]
+[walk me -94.6,-104]
+me: Hempie must have been up with the flowers.
+[turn me -95.4,-105.3]
 [do me tug]
+[cue ajar]
+[wait 1.3]
 > You pull it to. It is very well oiled.`))}}},{id:`a2_song`,act:2,at:`${e}:front`,hour:18.6,c:`X`,goal:e=>e.has(`quarrelled`)?`Go up to Hempie`:`Marigold is in the parlour`,mark:n=>n.has(`quarrelled`)?`${t}:hempie`:`${e}:parlourSeat`,journal:`I thought, when I came in, I'd say something kind to her. I had it all ready, I'd made it up on the hill. There was a line of a song in it.`,cast:{marigold:{at:`${e}:parlourSeat`,emo:`sad`},hempie:{at:`${t}:hemSeat`,act:`tend`},apprentice:null,pimple:{at:`${e}:hall`}},need:[`note_open`],talk:{marigold:async e=>{if(e.has(`quarrelled`))return e.play(`marigold(stiff): Go away, Nat.`);await e.play(`> She has had the fire lit early. She looks young, and very tired. For a moment you're twenty-three, and it's her mother's parlour.`);let t=await e.ask({kiss:`Kiss the back of her neck`,song:`“*I’ll weave her a wreath of the flowers of grief…*”`,sit:`Sit down, and say nothing`});t===`kiss`&&await e.play(`[do me kiss marigold]
 [wait 1.2]
 [do marigold no]
-marigold(cross): *Don't.* You know I can't bear that.`),t===`song`&&await e.play(`marigold(cross): Oh, for pity's sake, Nat. Not *poetry.*`),t===`sit`&&(e.trust(`marigold`),await e.play(`[do me kiss marigold]
+marigold(cross): *Don't.* You know I can't bear that.`),t===`song`&&await e.play(`marigold(cross): Oh, for pity's sake, Nat. Not *poetry.*`),t===`sit`&&(e.trust(`marigold`),await e.play(`[sit house:parlourSeat2]
+[wait 2]
+[do marigold away]
+[wait 1.4]
 > It lasts nearly a minute. It is the best minute of the week.`)),await e.play(`marigold(wry): I was only thinking. It's a pity that old Primrose didn't go as well. *Prancing* to the fiddle, with her turban coming down.
           > She's making a joke. It's how she holds on to the side of the boat. You know that. You've known it for twenty-seven years.
+          [pose me stand]
           me(cross): You laugh! She's *gone,* and you can sit there and laugh! It's a bit of that fruit you want! I'd like to ram it down your throat, and see you *feel* something!
           [emo marigold afraid]
           [wait 1.4]
           ~ I didn't say that. That wasn't me.
           marigold(stiff): Thank you. I think I'll sit by myself.`),e.unease(.35),e.set(`quarrelled`)},hempie:async e=>{if(!e.has(`quarrelled`))return e.play(`hempie: Not now, I'm counting. And your wife's by herself down there.`);await e.play(`
+          [hold hempie stocking]
+          [do hempie work]
           hempie: You'll be wanting those stockings.
           me: I expect I shall go barefoot, Hempie. Like the poor.
           hempie: You say that every time. Fifty years.
@@ -221,9 +261,10 @@ marigold(cross): *Don't.* You know I can't bear that.`),t===`song`&&await e.play
           [do hempie hand me]
           > You haven't cried since you were eleven. It comes up like something with roots.
           me(sad): I heard a thing, Hempie. When I was a lad. In the attic. One note, on an old lute. And I've been frightened every day since. I've been frightened for *thirty years.* I count things. I say the names of the streets. I've had it all, the house and the ships and the children, I've had it in my *hands,* and I've been so afraid of losing it that I never… And now I have.
-          [hold hempie stocking]
-          [do hempie hands]
+          [lay hempie 7.86,.02,-3.9,.7]
+          [wait 0.8]
           > She puts down the stocking, which she has never been known to do.
+          [do hempie pat me]
           hempie(tender): There. There, my lamb. Thirty years! And never said.`),await e.ask({sing:`“Sing to me, Hempie. As you used to.”`}),await e.play(`
           hempie: What'll it be?
           [music hempiesong]
@@ -247,9 +288,13 @@ marigold(sad): Yes. I know.
 [do me pair marigold]
 > She holds up one hand without looking round. You take it.`),e.has(`goldie`)||(e.set(`goldie`),e.trust(`marigold`,2))},hempie:e=>e.play(`hempie: Him and you, fighting over who had the donkey. I had to bang your heads together. Do I have to come out in my nightcap?`),leer:e=>e.play(`[do leer tip]
 > The Doctor is out walking. He raises his hat. He looks from you to the Honeysuckles' gate and back, and he doesn't look pleased at all.`),ambrose:async e=>{await e.play(`
+          [place me 5.5,2.7,3.14]
+          [place ambrose 1.4,1,1.57]
+          [cam 7.3 1.75 3.2 4.6 1.35 1]
+          [walk ambrose 3,1 5.2,1.3]
           [do ambrose collar]
           [do me collar]
-          > He opens the door himself. You've both got something prepared. It is quite clear that neither of you can remember a word of it.
+          > He has come out to you himself. You've both got something prepared. It is quite clear that neither of you can remember a word of it.
           [wait 1]
           ambrose: Hrm.
           me: Brosie.
