@@ -190,7 +190,9 @@ I could not stay in the house. I've come to look at an empty school.`,cast:{mumc
 > She leans her head on your shoulder. She smells of soap.
 tibbs(tender): Yours went last. She came back for her comb.`)),e.set(`tibbs_heard`)}},use:{shoes:async e=>{await e.play(`[cam 4.3 .95 -6.4 6.3 .12 -8.3]
 > Under every bed, a pair of shoes. Good ones, from Hobson's. Danced through to the welt.
-> The smallest pair have *P.C.* inked on the lining, in her round hand, so that they shouldn't get lost.`),e.clue(`danced_shoes`)},loft_sacks:async e=>{await e.play(`[cam -3.2 1.35 -7.1 -4.3 .05 -8.9]
+> The smallest pair have *P.C.* inked on the lining, in her round hand, so that they shouldn't get lost.`),e.clue(`danced_shoes`)},loft_sacks:async e=>{await e.play(`[place me -2.55,-8.5,-1.7]
+[cam -3.5 1.5 -6.9 -4.0 .15 -8.8]
+[do me look]
 > Empty, and damp. There are stains on them that make your eyes slide off.
 ~ It lay up here among the apples. In *sacks.* How do you get twelve sacks past two gates and a Captain of Yeomanry?`),e.clue(`stained_sacks`)},loft_wall:e=>e.play(`[cam 4 1.4 -8.75 4 1.18 -9.9]
 > Old lovers' initials, cut deep. And one set quite new: **P. C. & E. L.**
